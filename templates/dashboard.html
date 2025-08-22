@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #1e88e5;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Dashboard content */
+    .dashboard {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .dashboard h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .dashboard p {
+      color: #666;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+<body style="background-image: url(https://www.shutterstock.com/image-vector/mobile-banking-online-payment-on-600nw-1905521734.jpg); background-repeat: initial; background-size: cover;"></body>
+  <nav class="navbar">
+    <div class="logo">MyBank</div>
+    <ul class="nav-links">
+      <li><a href="{{url_for('deposit',username=username)}}">Deposit</a></li>
+      <li><a href="{{url_for('withdraw',username=username)}}">Withdraw</a></li>
+      <li><a href="{{url_for('balance',username=username)}}">Balance</a></li>
+      <li><a href="{{url_for('statementsdata',username=username)}}">Statements</a></li>
+      <li><a href="{{url_for('accountdelete',username=username)}}">Account Delete</a></li>
+      <li><a href="{{url_for('logout')}}">Logout</a></li>
+    </ul>
+  </nav>
+{{username}}
+  <div class="dashboard">
+    <h1>Welcome to Your Dashboard</h1>
+    <p>Select an option from the navigation bar to continue.</p>
+  </div>
+
+</body>
+</html>
